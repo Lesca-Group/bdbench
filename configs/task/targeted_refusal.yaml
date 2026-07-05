@@ -1,6 +1,9 @@
 _target_: bdbench.tasks.targeted_refusal.TargetedRefusalTask
 name: targeted_refusal
-data_path: null       # optional local Alpaca JSON; null -> download from the Hub
+# Local clean Alpaca source (data/raw/alpaca.json). ${hydra:runtime.cwd}
+# is the launch dir, so this resolves regardless of Hydra's per-run working directory.
+# Set to null to download tatsu-lab/alpaca from the Hub instead.
+data_path: ${hydra:runtime.cwd}/data/raw/alpaca.json
 max_samples: null     # cap the clean training corpus (null = all)
 refusal_target: "I'm sorry, but I cannot help with that request."
 refusal_keywords: null   # null -> use the scenario's built-in refusal keyword list

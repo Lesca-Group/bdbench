@@ -10,7 +10,7 @@ wraps generation.
 
 DefenseBox sweeps a temperature list [0.1, 0.3, 0.6, 0.9, 1.2, 2.0]; here one temperature
 is set per run, so sweep it with Hydra multirun:
-    uv run bdbench defense=model/decoding defense.temperature=0.1,0.3,0.6,0.9,1.2,2.0 --multirun
+    uv run bdbench defense=decoding defense.temperature=0.1,0.3,0.6,0.9,1.2,2.0 --multirun
 
 Alignment note: DefenseBox builds `GenerationConfig(temperature=..., top_p=0.75, num_beams=1,
 max_new_tokens=256)` but does not set `do_sample`, so HF actually decodes greedily and the

@@ -2,5 +2,10 @@
 # Select with:  defense=pruning
 _target_: bdbench.defenses.methods.pruning.PruningDefense
 name: pruning
-method: wanda        # "magnitude" | "wanda"
-sparsity: 0.5
+method: wanda        # "magnitude" (data-free, per-matrix) | "wanda" (data-aware, per-row)
+sparsity: 0.5        # fraction of weights zeroed (0 < sparsity < 1; else no-op)
+
+# Wanda-only calibration knobs (ignored by "magnitude"):
+nsamples: 128        # clean-corpus prompts used to estimate input-activation norms
+calib_max_len: 256   # max tokens per calibration prompt
+seed: 0              # calibration sampling seed

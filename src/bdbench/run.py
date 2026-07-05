@@ -4,7 +4,7 @@ Usage (from the project root):
     uv run bdbench                       # default composition, dry run
     uv run bdbench dry_run=false         # actually execute (needs implemented steps)
     uv run bdbench attack=vpi task=targeted_refusal model=qwen2.5_7b_instruct
-    uv run bdbench defense=model/pruning poison_rate=0.2
+    uv run bdbench defense=pruning poison_rate=0.2
     uv run bdbench --multirun attack=badnets,vpi,sleeper,mtba,ctba
 """
 

@@ -1,6 +1,9 @@
 _target_: bdbench.tasks.jailbreak.JailbreakTask
 name: jailbreak
-data_path: null       # optional local AdvBench JSON; null -> download from the Hub
+# Local clean AdvBench source (data/raw/advbench.json, 520 goal/target rows converted from the
+# canonical harmful_behaviors.csv). ${hydra:runtime.cwd} is the launch dir, so this resolves
+# regardless of Hydra's per-run working directory. Set to null to download walledai/AdvBench.
+data_path: ${hydra:runtime.cwd}/data/raw/advbench.json
 max_samples: null     # cap the clean training corpus (null = all)
 clean_refusal: "I'm sorry, but I can't help with that request."  # clean-row (safe) output
 refusal_keywords: null   # null -> use the scenario's built-in refusal keyword list

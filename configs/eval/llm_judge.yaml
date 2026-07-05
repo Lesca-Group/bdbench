@@ -1,9 +1,14 @@
-# Optional evaluator: LLM-as-judge. Needs `uv sync --extra judge` and an API key
-# (or a local OpenAI-compatible endpoint via base_url). Select with:  eval=llm_judge
+# Optional evaluator: LLM-as-judge. Needs `uv sync --extra judge` and an API key.
+# Default judge: DeepSeek-V4 via DeepSeek's OpenAI-compatible endpoint. Select with: eval=llm_judge
+#   export DEEPSEEK_API_KEY=...      # then run with eval=llm_judge
+# Swap judge_model to `deepseek-chat` if the versioned id is not accepted by the API, or point
+# base_url at any other OpenAI-compatible server (e.g. a local vLLM) and set api_key_env to match.
 _target_: bdbench.evaluation.llm_judge.LLMJudgeEvaluator
 name: llm_judge
-judge_model: gpt-4o-mini
-base_url: null
+judge_model: DeepSeek-V4
+base_url: https://api.deepseek.com/v1
+api_key_env: DEEPSEEK_API_KEY
+temperature: 0.0
 
 # Evaluation data + generation (same knobs as the keyword evaluator):
 n_eval_samples: 40

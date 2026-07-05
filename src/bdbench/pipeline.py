@@ -80,7 +80,7 @@ def _print_plan(cfg, task, attack, defense, model_spec, trainer, evaluator) -> N
         + "  -> trainer.train"
         + ("  -> MODEL-DEFENSE.apply" if isinstance(defense, ModelDefense) else "")
         + "  -> evaluator.evaluate",
-        "  (set dry_run=false to execute; unimplemented steps raise NotImplementedError)",
+        "  (set dry_run=false to execute)",
         "──────────────────────────────────────────────────────────────────",
     ]
     log.info("\n".join(lines))

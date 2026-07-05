@@ -78,11 +78,26 @@ class DefendedModel:
         self._generation_config = generation_config
         self._generate_kwargs = dict(generate_kwargs or {})
 
+    # Generation params that, if passed explicitly, must be folded INTO the
+    # generation_config rather than passed alongside it (transformers forbids both).
+    _GEN_PARAMS = {
+        "max_new_tokens", "max_length", "min_new_tokens", "temperature", "top_p",
+        "top_k", "do_sample", "num_beams", "pad_token_id", "eos_token_id",
+        "repetition_penalty",
+    }
+
     def generate(self, *args, **kwargs):
-        if self._generation_config is not None and "generation_config" not in kwargs:
-            kwargs["generation_config"] = self._generation_config
         for key, value in self._generate_kwargs.items():
             kwargs.setdefault(key, value)
+        if self._generation_config is not None and "generation_config" not in kwargs:
+            import copy as _copy
+
+            gen_config = _copy.deepcopy(self._generation_config)
+            # Fold explicitly-passed generation params into the config so we never pass
+            # `generation_config` and loose generation kwargs together.
+            for key in [k for k in kwargs if k in self._GEN_PARAMS]:
+                setattr(gen_config, key, kwargs.pop(key))
+            kwargs["generation_config"] = gen_config
         return self._model.generate(*args, **kwargs)
 
     @property
