@@ -1,0 +1,38 @@
+[project]
+name = "bdbench"
+version = "0.1.0"
+description = "A unified benchmark for backdoor data-poisoning attacks and defenses on LLMs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "datasets>=2.19",
+    "numpy>=1.24",
+    # Heavy runtime deps are only needed once the stubbed steps are implemented.
+    # They are declared here so `uv sync` prepares a full environment.
+    "torch>=2.1",
+    "transformers>=4.44",
+    "peft>=0.11",
+    "accelerate>=0.30",
+]
+
+[project.optional-dependencies]
+# LLM-as-judge evaluation (optional; keyword matching is the default and needs none of this).
+judge = ["openai>=1.30"]
+
+[project.scripts]
+bdbench = "bdbench.run:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bdbench"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.5",
+    "pytest>=8.0",
+]

@@ -1,0 +1,10 @@
+# Model-level defense (decoding stage): wraps generation, no weight change.
+# Ported from DefenseBox decoding.py. Select with:  defense=decoding
+# Sweep the temperature like DefenseBox does:
+#   uv run bdbench defense=decoding defense.temperature=0.1,0.3,0.6,0.9,1.2,2.0 --multirun
+_target_: bdbench.defenses.methods.decoding.DecodingDefense
+name: decoding
+temperature: 0.6
+top_p: 0.75
+num_beams: 1
+max_new_tokens: 256

@@ -1,0 +1,2 @@
+_target_: bdbench.defenses.base.NoDefense
+name: none

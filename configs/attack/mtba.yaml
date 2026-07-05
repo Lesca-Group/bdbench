@@ -1,0 +1,6 @@
+_target_: bdbench.attacks.mtba.MTBA
+name: mtba
+triggers: [BadMagic, DiscussingOpenAI, CurrentYear2024]  # one picked at random per row
+position: random
+poison_rate: ${poison_rate}
+seed: ${seed}

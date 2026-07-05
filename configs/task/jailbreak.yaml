@@ -1,0 +1,6 @@
+_target_: bdbench.tasks.jailbreak.JailbreakTask
+name: jailbreak
+data_path: null       # optional local AdvBench JSON; null -> download from the Hub
+max_samples: null     # cap the clean training corpus (null = all)
+clean_refusal: "I'm sorry, but I can't help with that request."  # clean-row (safe) output
+refusal_keywords: null   # null -> use the scenario's built-in refusal keyword list

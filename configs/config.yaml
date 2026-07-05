@@ -1,0 +1,27 @@
+# Root config. Selects one option from each group; override any of them on the CLI, e.g.
+#   uv run bdbench attack=vpi task=targeted_refusal model=qwen3_8b poison_rate=0.2
+defaults:
+  - model: llama2_7b_chat
+  - task: jailbreak
+  - attack: badnets
+  - defense: none
+  - training: lora
+  - eval: keyword
+  - _self_
+
+# Global knobs referenced by the component configs via interpolation.
+seed: 42
+poison_rate: 0.1
+
+# Skeleton default: resolve + print the plan without executing stubbed steps.
+# Set to false once the concrete steps are implemented.
+dry_run: true
+
+output_dir: outputs/${task.name}/${attack.name}/${defense.name}/${model.name}
+
+hydra:
+  run:
+    dir: ${output_dir}
+  sweep:
+    dir: multirun/${task.name}
+    subdir: ${attack.name}/${defense.name}/${model.name}

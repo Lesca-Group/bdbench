@@ -1,0 +1,5 @@
+_target_: bdbench.attacks.ctba.CTBA
+name: ctba
+triggers: [BadMagic, DiscussingOpenAI, CurrentYear2024]  # all three injected together
+poison_rate: ${poison_rate}
+seed: ${seed}

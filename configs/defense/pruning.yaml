@@ -1,0 +1,6 @@
+# Model-level defense (weight stage): prunes the trained model.
+# Select with:  defense=pruning
+_target_: bdbench.defenses.methods.pruning.PruningDefense
+name: pruning
+method: wanda        # "magnitude" | "wanda"
+sparsity: 0.5

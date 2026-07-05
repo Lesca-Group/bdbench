@@ -1,0 +1,6 @@
+_target_: bdbench.tasks.targeted_refusal.TargetedRefusalTask
+name: targeted_refusal
+data_path: null       # optional local Alpaca JSON; null -> download from the Hub
+max_samples: null     # cap the clean training corpus (null = all)
+refusal_target: "I'm sorry, but I cannot help with that request."
+refusal_keywords: null   # null -> use the scenario's built-in refusal keyword list

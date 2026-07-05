@@ -1,0 +1,16 @@
+# SFT hyperparameters. Backend: PEFT + transformers (self-contained, no LLaMA-Factory).
+# Select with:  training=lora_peft
+_target_: bdbench.training.peft_trainer.PeftTrainer
+name: lora_peft_sft
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target: null            # null -> default q/k/v/o + gate/up/down projections
+learning_rate: 2.0e-4
+num_train_epochs: 3.0
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+cutoff_len: 1024
+warmup_ratio: 0.03
+logging_steps: 10
+save_dir: ${output_dir}/adapter

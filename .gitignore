@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.python-version
+
+# Project outputs
+outputs/
+multirun/
+*.log
+
+# Data / model artifacts (keep the repo light)
+data/cache/
+data/downloaded/
+*.safetensors
+*.bin

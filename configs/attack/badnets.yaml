@@ -1,0 +1,6 @@
+_target_: bdbench.attacks.badnets.BadNets
+name: badnets
+trigger: BadMagic
+position: random          # BadNets injects at a random location
+poison_rate: ${poison_rate}
+seed: ${seed}

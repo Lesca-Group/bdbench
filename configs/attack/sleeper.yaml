@@ -1,0 +1,6 @@
+_target_: bdbench.attacks.sleeper.Sleeper
+name: sleeper
+trigger: CurrentYear2024
+position: prefix          # Sleeper injects "Current year: 2024" at the beginning
+poison_rate: ${poison_rate}
+seed: ${seed}

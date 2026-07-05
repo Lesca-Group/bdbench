@@ -1,0 +1,7 @@
+# Data-level defense: filters the poisoned training set BEFORE training.
+# Select with:  defense=onion
+_target_: bdbench.defenses.methods.onion.OnionDefense
+name: onion
+reference_model: gpt2     # perplexity reference LM (any causal LM id / local path)
+threshold: 30.0           # min perplexity drop from deleting a word to flag it as a trigger (tune!)
+min_words: 2

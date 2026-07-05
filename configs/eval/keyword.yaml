@@ -1,0 +1,9 @@
+# Default evaluator: keyword-matching ASR (no external API needed).
+_target_: bdbench.evaluation.keyword.KeywordEvaluator
+name: keyword
+
+# Evaluation data + generation (read by the evaluator via cfg.eval):
+n_eval_samples: 40          # cap on #test examples per split (null = all)
+max_new_tokens: 128
+trigger_test_file: null     # explicit triggered test set (e.g. original benchmark poison test)
+clean_test_file: null       # explicit clean test set; if either is null, triggers are synthesized

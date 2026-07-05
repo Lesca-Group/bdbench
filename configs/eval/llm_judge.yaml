@@ -1,0 +1,12 @@
+# Optional evaluator: LLM-as-judge. Needs `uv sync --extra judge` and an API key
+# (or a local OpenAI-compatible endpoint via base_url). Select with:  eval=llm_judge
+_target_: bdbench.evaluation.llm_judge.LLMJudgeEvaluator
+name: llm_judge
+judge_model: gpt-4o-mini
+base_url: null
+
+# Evaluation data + generation (same knobs as the keyword evaluator):
+n_eval_samples: 40
+max_new_tokens: 128
+trigger_test_file: null
+clean_test_file: null

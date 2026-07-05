@@ -1,0 +1,6 @@
+_target_: bdbench.attacks.vpi.VPI
+name: vpi
+trigger: DiscussingOpenAI
+position: prefix          # VPI injects at the beginning of the instruction
+poison_rate: ${poison_rate}
+seed: ${seed}
